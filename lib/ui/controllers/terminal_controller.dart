@@ -68,7 +68,7 @@ class HomeController extends GetxController {
   String _pendingOutput = ''; // 待处理的输出缓冲
   DateTime? _lastErrorNotifyTime; // 上次报错通知时间，用于节流
   int _suppressedErrorCount = 0; // 节流期间被压下的报错条数
-  static const Duration _errorNotifyInterval = Duration(minutes: 1);
+  static const Duration _errorNotifyInterval = Duration(seconds: 10);
   static final RegExp _ansiPattern = RegExp(r'\x1b\[[0-9;]*m|\033\[[0-9;]*m');
   // 被着色过的 [ERRO]：真实日志由 loguru 染色，用户消息等纯文本没有颜色码
   static final RegExp _colorizedErrorPattern = RegExp(r'\x1b\[[0-9;]*m\[ERRO\]');
